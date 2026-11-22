@@ -304,14 +304,29 @@
 
   const SCENES = {
     overview: { landscape: "scene-overview-landscape.jpg", portrait: "scene-overview-portrait.jpg" },
+    "overview-concept": { landscape: "scene-overview-concept-landscape.jpg", portrait: "scene-overview-concept-portrait.jpg" },
+    "overview-type": { landscape: "scene-overview-type-landscape.jpg", portrait: "scene-overview-type-portrait.jpg" },
+    "overview-feature": { landscape: "scene-overview-feature-landscape.jpg", portrait: "scene-overview-feature-portrait.jpg" },
     "producers-easy": { landscape: "scene-producers-easy-landscape.jpg", portrait: "scene-producers-easy-portrait.jpg" },
     "producers-hard": { landscape: "scene-producers-hard-landscape.jpg", portrait: "scene-producers-hard-portrait.jpg" },
+    "producers-object": { landscape: "scene-producers-object-landscape.jpg", portrait: "scene-producers-object-portrait.jpg" },
+    "producers-subject": { landscape: "scene-producers-subject-landscape.jpg", portrait: "scene-producers-subject-portrait.jpg" },
+    "producers-content": { landscape: "scene-producers-content-landscape.jpg", portrait: "scene-producers-content-portrait.jpg" },
     "broadcasters-easy": { landscape: "scene-broadcasters-easy-landscape.jpg", portrait: "scene-broadcasters-easy-portrait.jpg" },
     "broadcasters-hard": { landscape: "scene-broadcasters-hard-landscape.jpg", portrait: "scene-broadcasters-hard-portrait.jpg" },
+    "broadcasters-object": { landscape: "scene-broadcasters-object-landscape.jpg", portrait: "scene-broadcasters-object-portrait.jpg" },
+    "broadcasters-subject": { landscape: "scene-broadcasters-subject-landscape.jpg", portrait: "scene-broadcasters-subject-portrait.jpg" },
+    "broadcasters-content": { landscape: "scene-broadcasters-content-landscape.jpg", portrait: "scene-broadcasters-content-portrait.jpg" },
     "performers-easy": { landscape: "scene-performers-easy-landscape.jpg", portrait: "scene-performers-easy-portrait.jpg" },
     "performers-hard": { landscape: "scene-performers-hard-landscape.jpg", portrait: "scene-performers-hard-portrait.jpg" },
+    "performers-object": { landscape: "scene-performers-object-landscape.jpg", portrait: "scene-performers-object-portrait.jpg" },
+    "performers-subject": { landscape: "scene-performers-subject-landscape.jpg", portrait: "scene-performers-subject-portrait.jpg" },
+    "performers-content": { landscape: "scene-performers-content-landscape.jpg", portrait: "scene-performers-content-portrait.jpg" },
+    "performers-job": { landscape: "scene-performers-job-landscape.jpg", portrait: "scene-performers-job-portrait.jpg" },
     "publishers-easy": { landscape: "scene-publishers-easy-landscape.jpg", portrait: "scene-publishers-easy-portrait.jpg" },
     "publishers-hard": { landscape: "scene-publishers-hard-landscape.jpg", portrait: "scene-publishers-hard-portrait.jpg" },
+    "publishers-subject": { landscape: "scene-publishers-subject-landscape.jpg", portrait: "scene-publishers-subject-portrait.jpg" },
+    "publishers-object": { landscape: "scene-publishers-object-landscape.jpg", portrait: "scene-publishers-object-portrait.jpg" },
   };
   const SCENE_SIZE = { landscape: { w: 2015, h: 1053 }, portrait: { w: 1030, h: 2136 } };
   const SCENE_SPOTS = {
@@ -334,6 +349,7 @@
   function isPortraitScreen() { return window.innerHeight > window.innerWidth; }
 
   function sceneKeyFor(sl) {
+    if (sl.scene) return sl.scene;
     const ch = chapterById[sl.chapterId];
     if (!ch || ch.scene === "overview") return "overview";
     return ch.scene + (sl.id === ch.easySub ? "-easy" : "-hard");
@@ -623,7 +639,7 @@
       '<div class="credit-row"><span>制作人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v39</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v45</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }

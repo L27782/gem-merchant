@@ -50,6 +50,7 @@ window.GAME_DATA = {
         {
           id: "concept",
           name: "概念",
+          scene: "overview-concept",
           correctGem: {
             title: "邻接权的概念",
             content: "邻接权，是作品的传播者依法在一定时期内，对其在传播作品的过程中付出的创造性劳动和投资所形成的成果享有的权利。",
@@ -64,6 +65,7 @@ window.GAME_DATA = {
         {
           id: "types",
           name: "类型",
+          scene: "overview-type",
           correctGem: {
             title: "邻接权的类型",
             content: "邻接权包括：表演者权、录音录像制作者权、广播组织者权，以及图书、期刊出版者权。",
@@ -78,6 +80,7 @@ window.GAME_DATA = {
         {
           id: "features",
           name: "特征",
+          scene: "overview-feature",
           correctGem: {
             title: "邻接权的特征",
             content: "①邻接权是作品的传播者对作品的新的特定表现形式所享有的权利；②邻接权的主体是作品的传播者，而不是作品的创作者；③邻接权是受著作权制约的一种由著作权“派生”的专有权，具有从属性。",
@@ -117,6 +120,7 @@ window.GAME_DATA = {
         {
           id: "object",
           name: "客体",
+          scene: "producers-object",
           correctGem: {
             title: "客体——录音录像制品",
             content: "录音录像制品，是指通过机械、电子等技术手段，对声音、图像或“声音＋图像”进行首次固定而形成的录制品，属于邻接权客体，与“作品”严格区分。录音制品是对表演的声音或其他声音进行录制的制品；录像制品是对视听作品以外的表演或其他图像、伴音进行连续录制的制品。关键区分：录像制品与视听作品以“独创性”为标准——录像制品仅是机械性、技术性录制，无独创性；具有独创性的连续画面构成视听作品，受著作权而非邻接权保护。",
@@ -130,6 +134,7 @@ window.GAME_DATA = {
         {
           id: "subject",
           name: "主体",
+          scene: "producers-subject",
           correctGem: {
             title: "主体——录音录像制作者",
             content: "录音录像制作者，是指首次将声音、图像固定下来、制作录音录像制品的人，可以是自然人、法人或非法人组织。注意：录制者不等于复制者、发行者、出租者——只有“首次制作（录制）”的人才是权利主体。",
@@ -143,6 +148,7 @@ window.GAME_DATA = {
         {
           id: "content",
           name: "内容",
+          scene: "producers-content",
           correctGem: {
             title: "录音录像制作者权的内容",
             content: "①复制权；②发行权；③出租权；④信息网络传播权；⑤获得报酬权——许可他人复制、发行、出租、通过信息网络向公众传播并获得报酬的权利。但将录音制品用于有线或无线公开传播，或通过传送声音的技术设备向公众公开播送（广播与机械表演场景），应当向录音制作者支付报酬。",
@@ -193,6 +199,7 @@ window.GAME_DATA = {
         {
           id: "object",
           name: "客体",
+          scene: "broadcasters-object",
           correctGem: {
             title: "客体——广播、电视信号",
             content: "广播组织者权的客体，是广播电台、电视台实际播放的广播、电视节目信号，而非承载于其中的作品、表演或录音录像制品本身；广播卫星节目、电缆节目也包含在内。",
@@ -206,6 +213,7 @@ window.GAME_DATA = {
         {
           id: "subject",
           name: "主体",
+          scene: "broadcasters-subject",
           correctGem: {
             title: "主体——广播组织",
             content: "广播组织者权的主体，是编排了自己所播放的广播、电视的组织，包括以无线电波和有线电视系统传播各类信息的组织。",
@@ -219,6 +227,7 @@ window.GAME_DATA = {
         {
           id: "content",
           name: "内容",
+          scene: "broadcasters-content",
           correctGem: {
             title: "广播组织者权的内容（第47条第1款）",
             content: "广播组织者权包括三项财产权（无人身权内容）：①转播权——将广播组织播放的广播、电视以有线或无线方式转播；②录制权及复制权；③信息网络传播权——将广播组织播放的广播、电视通过信息网络向公众传播。",
@@ -269,6 +278,7 @@ window.GAME_DATA = {
         {
           id: "object",
           name: "客体",
+          scene: "performers-object",
           correctGem: {
             title: "客体——表演活动",
             content: "表演者权的客体，是表演者对作品的表演活动，即表演者以声音、动作、表情再现文学艺术作品，或者通过一定的技术手段、设备（如乐器）再现作品的内容。",
@@ -282,6 +292,7 @@ window.GAME_DATA = {
         {
           id: "subject",
           name: "主体",
+          scene: "performers-subject",
           correctGem: {
             title: "主体——表演者",
             content: "表演者，是指演员、演出单位以及其他表演文学、艺术作品的人，包括自然人演员与演出单位（法人或非法人组织）。歌手、演员、舞蹈演员、杂技演员等均属表演者。",
@@ -295,6 +306,7 @@ window.GAME_DATA = {
         {
           id: "content",
           name: "内容",
+          scene: "performers-content",
           correctGem: {
             title: "表演者权的内容",
             content: "表演者权包括人身权利与财产权利。人身权利：①表明表演者身份；②保护表演形象不受歪曲。财产权利：①许可他人从现场直播和公开传送其现场表演，并获得报酬；②许可他人录音录像，并获得报酬；③许可他人复制、发行、出租录有其表演的录音录像制品，并获得报酬；④许可他人通过信息网络向公众传播其表演，并获得报酬。被许可人以上述方式使用表演时，还应取得著作权人许可并付酬（双重许可）。",
@@ -308,6 +320,7 @@ window.GAME_DATA = {
         {
           id: "job-performance",
           name: "职务表演的权属",
+          scene: "performers-job",
           correctGem: {
             title: "职务表演的权属（第40条）",
             content: "职务表演，是指演员为完成本演出单位的演出任务进行的表演。权属规则（三层结构）：①人身权（表明身份、保护表演形象不受歪曲）法定归演员，不得以约定排除；②财产权约定优先；③法定默认——无约定或约定不明时，职务表演的权利由演出单位享有。职务表演权利由演员享有的，演出单位可在其业务范围内免费使用该表演（无需许可、无需付酬）；该免费使用权是单向的。",
@@ -358,6 +371,7 @@ window.GAME_DATA = {
         {
           id: "subject",
           name: "主体",
+          scene: "publishers-subject",
           correctGem: {
             title: "主体——出版者",
             content: "图书、期刊出版者权的主体，是出版图书和期刊的人，即图书出版者、报社、期刊社等出版图书、期刊的组织（法人或非法人组织）。",
@@ -371,6 +385,7 @@ window.GAME_DATA = {
         {
           id: "object",
           name: "客体",
+          scene: "publishers-object",
           correctGem: {
             title: "客体——版式设计",
             content: "图书、期刊出版者权的客体，是其出版的图书、期刊的版式设计，即对出版物版面格式（字体、字号、行距、栏数、页边距、标题与图表位置等）所做的编排设计。版式设计权是出版者享有的唯一一项法定邻接权。",
