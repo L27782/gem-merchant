@@ -115,7 +115,9 @@
   }
 
   /* ---------------- 弹窗 & 提示 ---------------- */
-  function openModal(title, message, buttons) {
+  let modalLock = false; // true = 点背景不可关闭（必须选按钮）
+  function openModal(title, message, buttons, lock) {
+    modalLock = !!lock;
     $("#modal-title").textContent = title;
     $("#modal-message").textContent = message;
     const box = $("#modal-buttons");
@@ -129,9 +131,10 @@
     });
     $("#modal").classList.remove("hidden");
   }
-  function closeModal() { $("#modal").classList.add("hidden"); }
+  function closeModal() { modalLock = false; $("#modal").classList.add("hidden"); }
 
   function openHtmlModal(title, html, buttons) {
+    modalLock = false;
     $("#modal-title").textContent = title;
     $("#modal-message").innerHTML = html;
     const box = $("#modal-buttons");
@@ -333,10 +336,10 @@
   const SCENE_SIZE = { landscape: { w: 2015, h: 1053 }, portrait: { w: 1030, h: 2136 } };
   const SCENE_SPOTS = {
     landscape: [
-      { fx: 0.26, fy: 0.533 },
-      { fx: 0.42, fy: 0.50 },
-      { fx: 0.61, fy: 0.578 },
-      { fx: 0.30, fy: 0.689 },
+      { fx: 0.295, fy: 0.545 },
+      { fx: 0.455, fy: 0.512 },
+      { fx: 0.645, fy: 0.590 },
+      { fx: 0.335, fy: 0.701 },
     ],
     portrait: [
       { fx: 0.24, fy: 0.539 },
@@ -441,6 +444,7 @@
 
   function onGemClick(i) {
     if (state.failed) return;
+    if (state.inspecting != null) return; // 有宝石详情未处理，必须先「再想想 / 确认选择」
     const el = $$("#gems-container .gem")[i];
     if (!el || el.classList.contains("wrong")) return;
     const g = state.gems[i];
@@ -450,7 +454,7 @@
     $("#gem-popup").classList.remove("hidden");
   }
 
-  function closeGemPopup() { $("#gem-popup").classList.add("hidden"); }
+  function closeGemPopup() { $("#gem-popup").classList.add("hidden"); state.inspecting = null; }
 
   function confirmGem() {
     if (state.failed) return;
@@ -514,7 +518,7 @@
       openModal("😞 通关失败", "3 次作答机会已用完，本次关卡未通过。", [
         { label: "再来一次", cls: "primary", onClick: () => startSubLevel(state.chapterId, state.subId) },
         { label: "返回主页", cls: "ghost", onClick: goHome },
-      ]);
+      ], true);
     } else {
       toast("选错了！还剩 " + (3 - state.wrong) + " 次作答机会", "warn");
     }
@@ -677,7 +681,7 @@
       '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v49</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v50</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
@@ -730,7 +734,7 @@
     $("#btn-confirm-gem").addEventListener("click", confirmGem);
     $("#btn-close-gem").addEventListener("click", closeGemPopup);
 
-    $("#modal").addEventListener("click", (e) => { if (e.target === $("#modal")) closeModal(); });
+    $("#modal").addEventListener("click", (e) => { if (e.target === $("#modal") && !modalLock) closeModal(); });
 
     bindMagnifier();
   }
