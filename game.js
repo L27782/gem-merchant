@@ -346,6 +346,38 @@
 
   let currentSceneKey = "overview";
 
+  /* ---------------- 封面（探索按钮是图片内的，需覆盖热区） ---------------- */
+  const COVER = {
+    landscape: {
+      src: "cover-landscape.jpg", w: 1800, h: 1012,
+      btn: { left: 0.725, top: 0.805, w: 0.28, h: 0.145 },
+    },
+    portrait: {
+      src: "cover-portrait.jpg", w: 1012, h: 1800,
+      btn: { left: 0.105, top: 0.795, w: 0.60, h: 0.10 },
+    },
+  };
+
+  function layoutCover() {
+    const screen = $("#screen-cover");
+    const bg = $("#cover-bg");
+    const btn = $("#cover-enter");
+    if (!screen || !bg || !btn) return;
+    const orient = window.innerHeight > window.innerWidth ? "portrait" : "landscape";
+    const cfg = COVER[orient];
+    bg.style.backgroundImage = 'url("' + cfg.src + '")';
+    const rect = screen.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    if (!W || !H) return;
+    const scale = Math.max(W / cfg.w, H / cfg.h);
+    const dispW = cfg.w * scale, dispH = cfg.h * scale;
+    const offX = (W - dispW) / 2, offY = (H - dispH) / 2;
+    btn.style.left = (offX + cfg.btn.left * dispW) + "px";
+    btn.style.top = (offY + cfg.btn.top * dispH) + "px";
+    btn.style.width = (cfg.btn.w * dispW) + "px";
+    btn.style.height = (cfg.btn.h * dispH) + "px";
+  }
+
   function isPortraitScreen() { return window.innerHeight > window.innerWidth; }
 
   function sceneKeyFor(sl) {
@@ -639,7 +671,7 @@
       '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v47</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v48</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
@@ -663,6 +695,9 @@
     $("#prologue-skip").addEventListener("click", exitScenes);
 
     $("#btn-start").addEventListener("click", () => { renderChapters(); goStart(); });
+
+    // 封面「探索」→ 进入主页
+    $("#cover-enter").addEventListener("click", () => { renderHome(); show("screen-home"); });
 
     // 关卡内左上角齿轮：重玩本关 / 返回主页
     $("#btn-gear").addEventListener("click", () => {
@@ -698,13 +733,15 @@
   function init() {
     bind();
     window.addEventListener("resize", layoutGems);
+    window.addEventListener("resize", layoutCover);
     // 前传（竹篮）从开始即解锁
     if (!state.storyDone[0]) {
       state.storyDone[0] = true;
       save(LS.story, state.storyDone);
     }
     renderHome();
-    show("screen-home");
+    layoutCover();
+    show("screen-cover");
   }
 
   document.addEventListener("DOMContentLoaded", init);

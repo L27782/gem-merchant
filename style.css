@@ -52,6 +52,24 @@ html, body {
 .page-title { font-size: 28px; margin: 10px 0 6px; }
 .page-hint { color: #9a8a75; margin-bottom: 18px; font-size: 14px; }
 
+/* ---------------- 封面（点「探索」进主页） ---------------- */
+#screen-cover {
+  padding: 0; position: relative; overflow: hidden;
+  display: block; height: 100vh; min-height: 0;
+  background: #1a1208;
+}
+.cover-bg {
+  position: absolute; inset: 0;
+  background: center/cover no-repeat;
+}
+.cover-enter {
+  position: absolute; z-index: 3;
+  border: none; background: transparent; cursor: pointer;
+  border-radius: 999px; -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.cover-enter:hover { background: rgba(255,255,255,0.12); box-shadow: 0 0 34px rgba(255,200,80,0.55); }
+
 /* ---------------- 前传 / 剧情（一幕一幕：上图下字，普通文档流） ---------------- */
 #screen-prologue {
   padding: 0; position: relative;
