@@ -359,11 +359,13 @@ html, body {
   position: absolute;
   width: 13%; aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
+  border: none; background: transparent; padding: 0; font: inherit;
   border-radius: 50%; cursor: none;
   transition: box-shadow 0.15s, background 0.15s;
   z-index: 1;
 }
-.gem:hover, .gem.hovered {
+.gem:focus { outline: none; }
+.gem:hover, .gem.hovered, .gem:focus-visible {
   box-shadow: 0 0 0 4px rgba(255,255,255,0.9), 0 0 22px 8px rgba(255,220,120,0.8);
   background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
   z-index: 4;
@@ -440,7 +442,8 @@ html, body {
 .toast {
   position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
   z-index: 70; background: #3a2e22; color: #fff; padding: 12px 22px;
-  border-radius: 999px; font-size: 15px; box-shadow: var(--shadow);
+  border-radius: 16px; font-size: 15px; box-shadow: var(--shadow);
+  max-width: min(680px, 92%); white-space: normal; text-align: center; line-height: 1.5;
   animation: pop 0.25s ease;
 }
 .toast.warn { background: #c0392b; }

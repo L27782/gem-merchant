@@ -304,7 +304,7 @@
     closeGemPopup();
     show("screen-game");
     layoutGems();
-    toast("找出正确的知识点宝石！");
+    toast("找出能准确回答本题的那颗宝石！");
   }
 
   const SCENES = {
@@ -403,11 +403,15 @@
     const container = $("#gems-container");
     container.innerHTML = "";
     gems.forEach((g, i) => {
-      const el = document.createElement("div");
+      const el = document.createElement("button");
+      el.type = "button";
       el.className = "gem";
       el.dataset.index = i;
+      el.setAttribute("aria-label", "查看第 " + (i + 1) + " 颗宝石");
       el.addEventListener("mouseenter", () => setHover(i, true));
       el.addEventListener("mouseleave", () => setHover(i, false));
+      el.addEventListener("focus", () => setHover(i, true));
+      el.addEventListener("blur", () => setHover(i, false));
       el.addEventListener("click", () => onGemClick(i));
       container.appendChild(el);
     });
@@ -513,14 +517,17 @@
     state.wrong += 1;
     markGem(i, "wrong");
     updateHud();
+    const correct = state.gems.find((x) => x.isCorrect);
     if (state.wrong >= 3) {
       state.failed = true;
-      openModal("😞 通关失败", "3 次作答机会已用完，本次关卡未通过。", [
-        { label: "再来一次", cls: "primary", onClick: () => startSubLevel(state.chapterId, state.subId) },
-        { label: "返回主页", cls: "ghost", onClick: goHome },
-      ], true);
+      openModal("😞 通关失败",
+        "3 次作答机会已用完，本次关卡未通过。\n\n本题要的是能准确回答「" + (correct ? correct.data.title : "本题") + "」的那颗宝石。",
+        [
+          { label: "再来一次", cls: "primary", onClick: () => startSubLevel(state.chapterId, state.subId) },
+          { label: "返回主页", cls: "ghost", onClick: goHome },
+        ], true);
     } else {
-      toast("选错了！还剩 " + (3 - state.wrong) + " 次作答机会", "warn");
+      toast("选错了！这颗宝石不能准确回答本题（还剩 " + (3 - state.wrong) + " 次）", "warn");
     }
   }
 
@@ -603,7 +610,7 @@
 
   /* ---------------- 玩法说明 ---------------- */
   const HELP_TEXT =
-    "1. 每个小关卡里，摊子上有许多宝石，其中只有一颗藏着「正确的知识点」。\n" +
+    "1. 每个小关卡里，摊子上有许多宝石，其中只有一颗能准确回答本题的问题；其它宝石要么是别的知识点，要么表述被改过。\n" +
     "2. 用放大镜（鼠标）指向宝石会放大，点击宝石可查看它显示的知识内容。\n" +
     "3. 认定后点击「确认选择」：选对得 1 枚金币并过关；选错则扣除一次机会。\n" +
     "4. 每关有 3 次作答机会（右上角圆点），每次选错扣 1 格；扣完（第 3 次选错）即通关失败，可再来一次或返回主页。\n" +
@@ -681,7 +688,7 @@
       '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v50</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v51</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
