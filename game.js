@@ -49,6 +49,7 @@
     gems: [],          // [{ data, isCorrect, wrong }]
     inspecting: null,  // 正在查看的宝石下标
     wrong: 0,          // 本关累计错误次数
+    failed: false,     // 本关已失败（锁定答题）
     hovered: null,
   };
 
@@ -290,6 +291,7 @@
     state.chapterId = chapterId;
     state.subId = subId;
     state.wrong = 0;
+    state.failed = false;
     state.inspecting = null;
     state.hovered = null;
     const sl = subByKey[key(chapterId, subId)];
@@ -438,6 +440,7 @@
   }
 
   function onGemClick(i) {
+    if (state.failed) return;
     const el = $$("#gems-container .gem")[i];
     if (!el || el.classList.contains("wrong")) return;
     const g = state.gems[i];
@@ -450,6 +453,7 @@
   function closeGemPopup() { $("#gem-popup").classList.add("hidden"); }
 
   function confirmGem() {
+    if (state.failed) return;
     if (state.inspecting == null) return;
     const i = state.inspecting;
     const g = state.gems[i];
@@ -480,14 +484,13 @@
       const rewardIdxs = (REWARD_SEGS[chapterIdx] || []).filter((i2) => !state.storyDone[i2]);
       if (rewardIdxs.length > 0) {
         playStories(rewardIdxs, () => {
+          goHome();
           const allDone = DATA.chapters.every((c) => isChapterDone(c));
           if (allDone) {
             openModal("🎉 全部完成", "所有大关卡完成，全部剧情已解锁！可在主页「剧情回顾」阅读整个故事。", [
               { label: "查看剧情", cls: "primary", onClick: () => showStoryReview() },
               { label: "返回主页", cls: "ghost", onClick: goHome },
             ]);
-          } else {
-            goHome();
           }
         });
         return;
@@ -507,12 +510,13 @@
     markGem(i, "wrong");
     updateHud();
     if (state.wrong >= 3) {
-      openModal("😞 通关失败", "你已经选错 3 次了，本次关卡未通过。", [
+      state.failed = true;
+      openModal("😞 通关失败", "3 次作答机会已用完，本次关卡未通过。", [
         { label: "再来一次", cls: "primary", onClick: () => startSubLevel(state.chapterId, state.subId) },
         { label: "返回主页", cls: "ghost", onClick: goHome },
       ]);
     } else {
-      toast("选错了！还可错 " + (3 - state.wrong) + " 次", "warn");
+      toast("选错了！还剩 " + (3 - state.wrong) + " 次作答机会", "warn");
     }
   }
 
@@ -524,10 +528,12 @@
   /* ---------------- HUD ---------------- */
   function updateHud() {
     $("#hud-coins").textContent = state.coins;
-    const left = 3 - state.wrong; // 还可错几次（>0 时显示）
-    let hearts = "";
-    for (let i = 0; i < 2; i++) hearts += i < Math.max(left, 0) ? "❤️" : "🤍";
-    $("#hud-lives").textContent = hearts;
+    const left = Math.max(3 - state.wrong, 0);
+    let html = '<span class="chance-label">作答机会</span>';
+    for (let i = 0; i < 3; i++) {
+      html += '<span class="chance-dot' + (i < left ? " on" : "") + '"></span>';
+    }
+    $("#hud-lives").innerHTML = html;
   }
 
   /* ---------------- 建设（生活状况 + 升级） ---------------- */
@@ -596,7 +602,7 @@
     "1. 每个小关卡里，摊子上有许多宝石，其中只有一颗藏着「正确的知识点」。\n" +
     "2. 用放大镜（鼠标）指向宝石会放大，点击宝石可查看它显示的知识内容。\n" +
     "3. 认定后点击「确认选择」：选对得 1 枚金币并过关；选错则扣除一次机会。\n" +
-    "4. 每关最多允许选错 2 次，第 3 次选错即通关失败，可再来一次或返回主页。\n" +
+    "4. 每关有 3 次作答机会（右上角圆点），每次选错扣 1 格；扣完（第 3 次选错）即通关失败，可再来一次或返回主页。\n" +
     "5. 过关后可以选择「继续下一关」或「返回主页」。\n" +
     "6. 【关卡按序解锁】5 个大章节必须按顺序推进：把上一章的所有小关卡全部通过，下一章才会解锁（未解锁的章节显示 🔒）。\n" +
     "7. 【剧情】每通关一个大章节，就会解锁一段「辨珍」剧情并自动播放；不想看可点右上角「跳过」，之后随时去剧情回顾里看。\n" +
@@ -671,7 +677,7 @@
       '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v48</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v49</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
