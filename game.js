@@ -636,10 +636,10 @@
   function showCredits() {
     const html =
       '<div class="credits">' +
-      '<div class="credit-row"><span>制作人</span><b>刘晨鹏</b></div>' +
+      '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v45</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v47</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
@@ -663,6 +663,18 @@
     $("#prologue-skip").addEventListener("click", exitScenes);
 
     $("#btn-start").addEventListener("click", () => { renderChapters(); goStart(); });
+
+    // 关卡内左上角齿轮：重玩本关 / 返回主页
+    $("#btn-gear").addEventListener("click", () => {
+      if (!state.chapterId || !state.subId) { goHome(); return; }
+      const ch = chapterById[state.chapterId];
+      const sub = ch ? ch.subLevels.find((s) => s.id === state.subId) : null;
+      const label = ch && sub ? ch.name + " · " + sub.name : "当前关卡";
+      openModal("关卡菜单", label, [
+        { label: "重玩一次此关卡", cls: "primary", onClick: () => startSubLevel(state.chapterId, state.subId) },
+        { label: "返回主页", cls: "ghost", onClick: goHome },
+      ]);
+    });
     $("#btn-build").addEventListener("click", () => { renderLife(); show("screen-life"); });
     $("#btn-help").addEventListener("click", () => openModal("玩法说明", HELP_TEXT, [{ label: "我知道了", cls: "primary" }]));
     $("#btn-knowledge").addEventListener("click", showKnowledge);
