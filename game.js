@@ -510,7 +510,7 @@
         ? { label: "继续下一关", cls: "primary", onClick: () => startSubLevel(ch.id, next.id) }
         : { label: "本章完成，返回关卡", cls: "primary", onClick: () => showSubLevels(ch.id) },
       { label: "返回主页", cls: "ghost", onClick: goHome },
-    ]);
+    ], true);
   }
 
   function onWrong(i) {
@@ -688,7 +688,7 @@
       '<div class="credit-row"><span>设计人</span><b>刘晨鹏</b></div>' +
       '<div class="credit-row"><span>制作</span><b>deep seek</b></div>' +
       '<div class="credit-row"><span>画面</span><b>豆包</b></div>' +
-      '<div class="credit-row"><span>版本</span><b>v51</b></div>' +
+      '<div class="credit-row"><span>版本</span><b>v52</b></div>' +
       "</div>";
     openHtmlModal("制作构成", html, [{ label: "关闭", cls: "primary" }]);
   }
